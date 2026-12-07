@@ -175,14 +175,25 @@ aside { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10p
 }
 .visit-layout { display: grid; grid-template-columns: 1.15fr 1fr; background: #f2e8e7; }
 .visit-photo { display: block; width: 100%; height: 100%; min-height: 0; object-fit: cover; }
-.visit-info { padding: clamp(24px, 3.4vw, 55px); align-self: center; }
+.visit-info {
+  --visit-action-gap: clamp(20px, 2.7vw, 36px);
+  padding: clamp(24px, 3.4vw, 55px); padding-block-end: var(--visit-action-gap);
+  align-self: center;
+}
 .visit-address h3 { font: 560 clamp(27px, 2.6vw, 42px)/1.12 system-ui,sans-serif; letter-spacing: -.055em; margin: 8px 0; }
 .visit-address p:first-child, .visit-info dt { font-size: 14px; color: #67555e; }
-.visit-info dl { margin: 24px 0; }
+.visit-info dl { margin: 24px 0 0; }
 .visit-info dl div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; padding-block: 10px; border-top: 1px solid #d7c7cb; }
+.visit-info dl > div:last-child { padding-block-end: 0; }
 .visit-info dd { margin: 0; }
-.visit-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 18px; }
-.visit-actions a { margin: 0; }
+.visit-actions {
+  display: flex; align-items: center; flex-wrap: wrap;
+  gap: 12px 18px; margin-block-start: var(--visit-action-gap);
+}
+.visit-actions :is(.btn, .secondary) {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; margin: 0; line-height: 1.25;
+}
 @media (max-width: 740px) {
   .visit-panels { grid-auto-rows: auto; }
   .visit-map { height: clamp(300px, 80vw, 420px); }
@@ -361,12 +372,13 @@ body:has(.product-sheet[open]) { overflow: hidden; }
 .welcome-copy h2 span { display: block; color: var(--wine); font: italic 500 clamp(82px,9vw,148px)/.94 Georgia,serif; letter-spacing: -.08em; margin-bottom: 12px; }
 .welcome-copy p { max-width: 37ch; margin-top: 16px; }
 .welcome-photo {
-  position: absolute; top: 50%; left: 0; z-index: -1; width: 100%; height: auto;
+  position: absolute; top: 50%; left: 0; z-index: -1; display: block; width: 100%;
   transform: translate(-2.25%, -50%);
   mask-image: linear-gradient(to bottom, transparent, black 8%, black 92%, transparent),
               linear-gradient(to right, black 97%, transparent);
   mask-composite: intersect;
 }
+.welcome-photo img { display: block; width: 100%; height: auto; }
 .salon-benefits h2 em { display: inline-block; }
 .salon-benefits dl {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -608,7 +620,7 @@ button.secondary[data-request] { padding: 0; }
     --nav-gutter: 22px;
     display: grid; grid-template-columns: minmax(0, 1fr); gap: 0;
     background: var(--paper);
-    padding-block: 8px 18px; padding-inline: 0;
+    padding: 8px var(--nav-gutter) 18px;
   }
   header:has(.menu-toggle:not([hidden])) nav {
     position: absolute; inset: 100% var(--gutter) auto auto; z-index: 1;
@@ -620,14 +632,12 @@ button.secondary[data-request] { padding: 0; }
   header:has(.menu-toggle[hidden]) { flex-wrap: wrap; }
   header:has(.menu-toggle[hidden]) nav { order: 1; width: 100%; }
   header nav a {
-    position: relative; display: flex; align-items: center; justify-content: space-between;
-    gap: 16px; min-height: 54px; padding: 10px calc(var(--nav-gutter) + 6px);
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; min-height: 54px; padding: 10px 6px;
     border-radius: 0; background: transparent;
     font: 560 clamp(23px, 5.8vw, 28px)/1.2 system-ui,sans-serif; letter-spacing: -.04em;
   }
-  header nav a + a::before {
-    content: ''; position: absolute; top: 0; inset-inline: var(--nav-gutter); border-top: 1px solid var(--rule);
-  }
+  header nav a + a { border-top: 1px solid var(--rule); }
   header nav a::after {
     content: ''; width: 8px; height: 8px; margin-inline-end: 5px; flex: none;
     border-right: 1.5px solid var(--wine); border-bottom: 1.5px solid var(--wine);
@@ -679,13 +689,16 @@ button.secondary[data-request] { padding: 0; }
   .visit-panels { grid-auto-rows: auto; }
   .visit-layout { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
   .visit-map { height: clamp(300px, 42vw, 450px); }
-  .visit-info { padding: clamp(20px, 3.6vw, 40px); }
-  .visit-info dl { margin-block: 20px; }
+  .visit-info { padding-inline: clamp(20px, 3.6vw, 40px); padding-block-start: clamp(20px, 3.6vw, 40px); }
+  .visit-info dl { margin-block-start: 20px; }
   .visit-info dt, .visit-address p:first-child, .back-to-top { font-size: 16px; }
   .visit-info dd { overflow-wrap: anywhere; }
-  .visit-actions .secondary { margin: 0; min-height: 44px; }
-  .visit-actions .btn { margin: 0; }
   .certificate-viewer button { min-width: 44px; }
+}
+
+@media (741px <= width <= 895px) {
+  .visit-actions { column-gap: 12px; }
+  .visit-actions .btn { padding-inline: 16px; }
 }
 
 @media (max-width: 740px) {
@@ -728,17 +741,18 @@ button.secondary[data-request] { padding: 0; }
   .consult-grid h3 { font-size: clamp(38px, 8.6vw, 52px); }
   .expert img { aspect-ratio: 6 / 5; object-position: center 38%; }
   .welcome-copy {
-    display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px;
+    display: grid; grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr) auto; gap: 14px;
+    min-height: max(503px, calc(var(--page-width) * 1.405));
     padding: 22px 0 18px;
   }
   .welcome-copy > :not(.welcome-photo) { margin: 0 20px; }
+  .welcome-copy h2 span { font-size: clamp(86px, 24vw, 111px); line-height: .9; }
   .welcome-photo {
-    position: static; display: block; transform: none; aspect-ratio: 2;
-    object-fit: cover; object-position: right center;
-    mask-image: linear-gradient(to bottom, transparent, black 18%, black 82%, transparent);
-    mask-composite: add;
+    inset: 0; transform: none; mask-image: none;
   }
-  .welcome-copy .btn { justify-self: start; }
+  .welcome-photo img { height: 100%; object-fit: cover; object-position: left bottom; }
+  .welcome-copy .btn { grid-row: 4; justify-self: start; }
   .visit-photo { height: auto; aspect-ratio: 1.65; }
   .visit-info dl > div { display: grid; gap: 2px; }
   .visit-info dd a { display: inline-flex; align-items: center; min-height: 44px; }
@@ -770,4 +784,10 @@ button.secondary[data-request] { padding: 0; }
 @media (max-width: 360px) {
   header .brand { font-size: 18px; }
   footer .brand { font-size: 19px; }
+  .welcome-photo { background: #ecd3d5; }
+  .welcome-photo img {
+    position: absolute; inset: auto 0 0; height: auto;
+    mask-image: linear-gradient(to bottom, transparent, black 10px);
+  }
+  .welcome-copy .btn { padding-inline: 10px; font-size: 13.5px; white-space: nowrap; }
 }
