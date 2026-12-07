@@ -3,6 +3,7 @@ const requestForm = document.getElementById('request-form');
 const requestStatus = document.getElementById('request-status');
 const phoneLayout = matchMedia('(max-width: 740px)');
 const compactLayout = matchMedia('(max-width: 1200px)');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 document.querySelectorAll('[data-request]').forEach(button => {
   button.addEventListener('click', event => {
     event.preventDefault();
@@ -54,17 +55,46 @@ requestForm.addEventListener('submit', event => {
 
 const navigation = document.getElementById('navigation');
 const menu = document.querySelector('.menu-toggle');
-function setMenuOpen(open) {
-  navigation.hidden = !open;
+let menuAnimation;
+function menuIsOpen() {
+  return menu.getAttribute('aria-expanded') === 'true';
+}
+function setMenuOpen(open, animate = true) {
+  if (animate && open === menuIsOpen()) return;
   menu.setAttribute('aria-expanded', String(open));
   menu.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+  navigation.inert = !open;
+
+  const away = { opacity: 0, transform: reducedMotion.matches ? 'none' : 'translateY(-14px)' };
+  const shown = { opacity: 1, transform: 'none' };
+  const style = getComputedStyle(navigation);
+  const from = navigation.hidden ? away : { opacity: style.opacity, transform: style.transform };
+  menuAnimation?.cancel();
+  menuAnimation = undefined;
+  if (!animate || !navigation.animate) {
+    navigation.hidden = !open;
+    return;
+  }
+  navigation.hidden = false;
+  const animation = navigation.animate([from, open ? shown : away], {
+    duration: reducedMotion.matches ? 130 : open ? 240 : 200,
+    easing: open ? 'cubic-bezier(.2,.75,.25,1)' : 'ease-in',
+    fill: 'both',
+  });
+  menuAnimation = animation;
+  animation.onfinish = () => {
+    if (menuAnimation !== animation) return;
+    navigation.hidden = !open;
+    animation.cancel();
+    menuAnimation = undefined;
+  };
 }
 function syncMenu() {
   menu.hidden = !compactLayout.matches;
-  setMenuOpen(!compactLayout.matches);
+  setMenuOpen(!compactLayout.matches, false);
 }
 menu.addEventListener('click', () => {
-  const opening = navigation.hidden;
+  const opening = !menuIsOpen();
   setMenuOpen(opening);
   if (opening) navigation.querySelector('a').focus({ preventScroll: true });
 });
@@ -75,12 +105,12 @@ navigation.addEventListener('click', event => {
   }
 });
 document.addEventListener('click', event => {
-  if (compactLayout.matches && !navigation.hidden && !navigation.contains(event.target) && !menu.contains(event.target)) {
+  if (compactLayout.matches && menuIsOpen() && !navigation.contains(event.target) && !menu.contains(event.target)) {
     setMenuOpen(false);
   }
 });
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && compactLayout.matches && !navigation.hidden) {
+  if (event.key === 'Escape' && compactLayout.matches && menuIsOpen()) {
     setMenuOpen(false);
     menu.focus({ preventScroll: true });
   }
@@ -89,7 +119,6 @@ compactLayout.addEventListener('change', syncMenu);
 syncMenu();
 
 const track = document.querySelector('.review-track');
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const originals = [...track.children];
 function appendCycle() {
   for (const card of originals) {

@@ -580,21 +580,35 @@ button.secondary[data-request] { padding: 0; }
   .menu-toggle[aria-expanded="true"] span { background: transparent; }
   .menu-toggle[aria-expanded="true"] span::before { transform: rotate(45deg); }
   .menu-toggle[aria-expanded="true"] span::after { transform: rotate(-45deg); }
+  .menu-toggle[aria-expanded="true"] { color: var(--wine); background: #f4e5eb; border-color: #e5cbd6; }
   header nav {
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px;
-    padding: 10px var(--gutter) 16px; background: var(--paper); font-size: 17px;
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: 0;
+    background: var(--paper);
+    padding: 8px 22px 18px;
   }
   header:has(.menu-toggle:not([hidden])) nav {
-    position: absolute; inset: 100% 0 auto; z-index: 1; width: 100%;
-    max-height: calc(100dvh - var(--header-height)); overflow: auto;
-    border-block: 1px solid var(--rule); box-shadow: 0 12px 20px rgb(35 27 34 / 9%);
+    position: absolute; inset: 100% var(--gutter) auto auto; z-index: 1;
+    width: min(420px, var(--page-width)); max-height: calc(100dvh - var(--header-height)); overflow: auto;
+    border-block-start: 1px solid var(--rule); border-radius: 0 0 18px 18px;
+    box-shadow: 0 16px 30px rgb(35 27 34 / 14%);
+    overscroll-behavior: contain;
   }
   header:has(.menu-toggle[hidden]) { flex-wrap: wrap; }
   header:has(.menu-toggle[hidden]) nav { order: 1; width: 100%; }
   header nav a {
-    display: flex; align-items: center; min-height: 48px; padding: 8px 12px;
-    border-radius: 8px; background: #f5eeed;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 54px; padding: 10px 6px;
+    border-radius: 0; background: transparent;
+    font: 560 clamp(23px, 5.8vw, 28px)/1.2 system-ui,sans-serif; letter-spacing: -.04em;
   }
+  header nav a + a { border-top: 1px solid var(--rule); }
+  header nav a::after {
+    content: ''; width: 8px; height: 8px; margin-inline-end: 5px; flex: none;
+    border-right: 1.5px solid var(--wine); border-bottom: 1.5px solid var(--wine);
+    transform: rotate(-45deg);
+  }
+  header nav a:active { color: var(--wine); background: #f4e5eb; }
+  header nav a:focus-visible { outline-offset: -2px; border-radius: 5px; }
+
   .header-actions .btn, .header-actions .phone { min-height: 44px; white-space: nowrap; }
   .header-actions .phone { display: inline-flex; align-items: center; }
 
@@ -655,29 +669,10 @@ button.secondary[data-request] { padding: 0; }
   header .brand { font-size: clamp(19px, 4.9vw, 24px); gap: 5px; }
   .header-actions .phone { display: none; }
   .header-actions .btn { padding-inline: 12px; }
-  .menu-toggle[aria-expanded="true"] { color: var(--wine); background: #f4e5eb; border-color: #e5cbd6; }
-  header nav {
-    grid-template-columns: minmax(0, 1fr); gap: 0;
-    padding: 8px var(--gutter) 18px;
-  }
   header:has(.menu-toggle:not([hidden])) nav {
-    border-block-end: 0; border-radius: 0 0 18px 18px;
-    box-shadow: 0 16px 30px rgb(35 27 34 / 14%);
-    overscroll-behavior: contain;
+    inset-inline: 0; width: 100%;
   }
-  header nav a {
-    justify-content: space-between; gap: 16px; min-height: 54px; padding: 10px 6px;
-    border-radius: 0; background: transparent;
-    font: 560 clamp(23px, 5.8vw, 28px)/1.2 system-ui,sans-serif; letter-spacing: -.04em;
-  }
-  header nav a + a { border-top: 1px solid var(--rule); }
-  header nav a::after {
-    content: ''; width: 8px; height: 8px; margin-inline-end: 5px; flex: none;
-    border-right: 1.5px solid var(--wine); border-bottom: 1.5px solid var(--wine);
-    transform: rotate(-45deg);
-  }
-  header nav a:active { color: var(--wine); background: #f4e5eb; }
-  header nav a:focus-visible { outline-offset: -2px; border-radius: 5px; }
+  header nav { padding-inline: var(--gutter); }
 
   aside { display: grid; gap: 2px; padding-block: 14px; }
   aside a { display: flex; align-items: center; min-height: 44px; }
