@@ -702,7 +702,9 @@ button.secondary[data-request] { padding: 0; }
 }
 
 @media (max-width: 740px) {
-  :root { --header-height: calc(64px + env(safe-area-inset-top, 0px)); }
+  /* Telegram's iOS webview already places the page below its top safe area. */
+  :root { --header-height: 64px; }
+  header { padding-block-start: 10px; }
   body { font-size: 17px; }
   h2 { font-size: clamp(41px, 10vw, 58px); letter-spacing: -.06em; }
   header { gap: 8px; }
