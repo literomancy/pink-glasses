@@ -250,7 +250,7 @@ function scheduleBanner() {
 }
 function setBannerPlaying(value) {
   bannerPlaying = value;
-  playButton.textContent = value ? 'Ⅱ' : '▶';
+  playButton.classList.toggle('is-paused', !value);
   playButton.setAttribute('aria-label', value ? 'Приостановить смену баннеров' : 'Продолжить смену баннеров');
   scheduleBanner();
 }
