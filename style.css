@@ -566,7 +566,7 @@ body:has(.product-sheet[open]) { overflow: hidden; }
   width: 100%; margin-top: 12px; border: 1px solid var(--rule);
   background: transparent; color: var(--ink); text-align: center;
 }
-.request-max:hover, .header-max:hover { background: #f4e5eb; color: var(--wine); }
+.request-max:hover { background: #f4e5eb; color: var(--wine); }
 #request-form { display: grid; gap: 18px; }
 #request-form label { display: block; font-weight: 600; }
 #request-form small { font: inherit; font-weight: 400; color: #67555e; letter-spacing: normal; }
@@ -621,6 +621,7 @@ button.secondary[data-request] { padding: 0; }
 }
 .header-actions .btn { margin: 0; padding: 9px 16px; font-size: 14px; }
 .header-max { border-color: var(--ink); padding-inline: 12px; font-size: 14px; }
+.header-max:hover { color: var(--wine); }
 .menu-max { display: none; }
 @media (min-width: 1201px) {
   header nav { gap: clamp(10px, calc(4vw - 38px), 28px); }
