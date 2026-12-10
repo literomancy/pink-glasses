@@ -552,6 +552,8 @@ body:has(.product-sheet[open]) { overflow: hidden; }
 .request-close button { width: 44px; height: 44px; padding: 0; font-size: 24px; }
 .request-sheet h2 { font-size: clamp(40px, 5vw, 62px); margin: 24px 0 12px; }
 .request-callback { color: #67555e; margin-bottom: 24px; }
+.request-max { width: 100%; margin-top: 12px; border: 1px solid var(--rule); text-align: center; }
+.request-max:disabled { background: transparent; color: #67555e; cursor: default; }
 #request-form { display: grid; gap: 18px; }
 #request-form label { display: block; font-weight: 600; }
 #request-form small { font: inherit; font-weight: 400; color: #67555e; letter-spacing: normal; }
