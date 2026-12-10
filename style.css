@@ -550,7 +550,8 @@ body:has(.product-sheet[open]) { overflow: hidden; }
 .request-sheet::backdrop { background: rgb(39 23 32 / 45%); }
 .request-close { display: flex; justify-content: flex-end; }
 .request-close button { width: 44px; height: 44px; padding: 0; font-size: 24px; }
-.request-sheet h2 { font-size: clamp(40px, 5vw, 62px); margin: 24px 0 32px; }
+.request-sheet h2 { font-size: clamp(40px, 5vw, 62px); margin: 24px 0 12px; }
+.request-callback { color: #67555e; margin-bottom: 24px; }
 #request-form { display: grid; gap: 18px; }
 #request-form label { display: block; font-weight: 600; }
 #request-form small { font: inherit; font-weight: 400; color: #67555e; letter-spacing: normal; }
@@ -793,7 +794,8 @@ button.secondary[data-request] { padding: 0; }
   .visit-actions .btn { padding-inline: clamp(10px, 3.6vw, 20px); }
   .visit-map { height: clamp(290px, 75vw, 390px); }
   .request-sheet { padding: 16px var(--gutter) max(20px, env(safe-area-inset-bottom)); }
-  .request-sheet h2 { margin: 6px 0 24px; }
+  .request-sheet h2 { margin: 6px 0 8px; }
+  .request-callback { margin-bottom: 18px; }
   #request-form { gap: 14px; }
   #request-form .btn { margin-top: 4px; }
   .product-sheet h3 { overflow-wrap: anywhere; }
