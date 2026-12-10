@@ -154,14 +154,24 @@ aside { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10p
 .section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
 .section-heading p { max-width: 38ch; color: #65585d; }
 .repair {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center;
-  gap: clamp(18px, 4vw, 56px); padding: clamp(22px, 4vw, 56px);
-  background: #f3e6ed; border: 1px solid var(--photo-border); border-radius: 12px;
+  display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center;
+  gap: clamp(22px, 4.5vw, 72px); padding-top: clamp(24px, 3.5vw, 48px);
+  border-top: 1px solid var(--rule);
 }
-.repair p { max-width: 43ch; }
-.repair .btn { margin-top: 18px; }
+.repair > img {
+  display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover;
+  border: 1px solid var(--photo-border); border-radius: 12px;
+}
+.repair h2 { margin-bottom: clamp(16px, 2vw, 24px); }
+.repair p { max-width: 43ch; font-size: clamp(17px, 1.4vw, 20px); }
+.repair-actions {
+  display: flex; align-items: center; flex-wrap: wrap;
+  gap: 12px 20px; margin-top: clamp(18px, 2vw, 28px);
+}
+.repair-actions :is(.btn, .secondary) { margin: 0; white-space: nowrap; }
 @media (max-width: 740px) {
   .repair { grid-template-columns: minmax(0, 1fr); }
+  .repair-actions .btn { padding-inline: 16px; }
 }
 
 
